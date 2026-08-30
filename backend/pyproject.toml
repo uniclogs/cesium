@@ -1,9 +1,9 @@
 [project]
 name = "cesium-api"
 description = "A supporting API for the CesiumJS App"
-version = "1.0.2"
+version = "1.1.0"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.14"
 license = { text = "GPL-2.0" }
 classifiers = [
     "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
@@ -22,21 +22,12 @@ dependencies = [
     "python-dateutil==2.9.0.post0",
     "requests==2.34.2",
     "satellite-czml==0.1.2",
-    "gunicorn==26.2.0",
 ]
 
-[project.scripts]
-cesium-api = "cesium_api.__main__:main"
+[project.optional-dependencies]
+ci = ["ruff==0.16.5", "pytest==9.1.1"]
+build = ["build==1.6.0", "gunicorn==26.2.0"]
 
-[build-system]
-requires = ["setuptools", "setuptools_scm"]
-build-backend = "setuptools.build_meta"
-
-[tool.setuptools.packages.find]
-exclude = ["docs*", "tests*"]
-
-[tool.setuptools.package-data]
-"*" = ["*.yaml", "*.csv"]
 
 [tool.ruff]
 line-length = 100
@@ -52,19 +43,3 @@ select = [
 [tool.ruff.format]
 quote-style = "double"
 indent-style = "space"
-
-
-[tool.pylama]
-format = "pylint"
-skip = "*/.tox/*,*/.env/,*/.git/*,*/.github/*,*/build/*,.direnv/*"
-linters = "pycodestyle,pyflakes,pylint,mccabe,mypy,radon"
-
-[[tool.pylama.files]]
-path = "*/__init__.py"
-# W0611:    Imported but unused
-# R0903:    Too few public methods
-ignore = "W0611,R0903"
-
-[tool.isort]
-profile = "black"
-line_length = 100

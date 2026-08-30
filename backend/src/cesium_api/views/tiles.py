@@ -1,5 +1,5 @@
-from os.path import exists, abspath
-from json import dumps
+from os.path import abspath, exists
+
 from flask import Blueprint, current_app, send_file
 
 view_tiles = Blueprint("view_tiles", __name__)

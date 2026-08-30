@@ -1,5 +1,6 @@
-from ..data import Data
 from flask import Blueprint, current_app
+
+from ..data import Data
 
 view_groundstation = Blueprint("view_groundstation", __name__)
 

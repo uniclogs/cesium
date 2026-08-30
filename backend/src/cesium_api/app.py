@@ -1,9 +1,10 @@
 from __future__ import annotations
-from flask import Flask, Blueprint
-from flask_cors import CORS
+
+from flask import Flask
+
 from . import DEFAULT_DATA_DIR
-from .views import view_czml, view_groundstation, view_passes, view_satellite, view_tiles
 from .data import Data
+from .views import view_czml, view_groundstation, view_passes, view_satellite, view_tiles
 
 
 class App(Flask):

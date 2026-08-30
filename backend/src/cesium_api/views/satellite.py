@@ -1,6 +1,8 @@
 from json import dumps
-from ..data import Data
+
 from flask import Blueprint, current_app
+
+from ..data import Data
 
 view_satellite = Blueprint("view_satellite", __name__)
 

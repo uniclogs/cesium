@@ -1,5 +1,5 @@
 from json import loads
-from ..data import Data
+
 from flask import Blueprint, current_app
 
 view_czml = Blueprint("view_czml", __name__)

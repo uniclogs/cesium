@@ -1,11 +1,29 @@
-# Uniclogs Cesium
+### Cesium Front-End Application
 
-[CesiumJS]-based web app to show where OreSats are.
+```bash
+cd frontend
+```
 
-## Development Prerequisites
+Install `nodejs` and `yarn` for your system
 
-Install [GDAL] for your system. See [GDAL Download].
+```bash
+sudo apt install nodejs yarnpkg
+```
 
-Install python gdal wrapper
+Install JavaScript dependencies
 
-`$` `pip install gdal`
+```bash
+yarn install
+```
+
+Start the app
+
+```bash
+yarn dev
+```
+
+Goto `localhost3000` in a web browser
+
+[GDAL]:https//gdal.org
+[GDAL Download]:https//gdal.org/download.html
+[CesiumJS]:https//github.com/CesiumGS/cesium
